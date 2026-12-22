@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090707">
+<title>KING BAKSHI FF | Guild Glory Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff6900;--gold:#ffb12b;--red:#ed240c;--white:#fff;--muted:#a69b95;--green:#46e99a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#67200038,transparent 45%),radial-gradient(ellipse at 0% 100%,#45100030,transparent 40%),#090707;color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden}
+button,input,select{font:inherit}button{cursor:pointer}
+#fireCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.48}
+.site{position:relative;z-index:1;min-height:100vh}
+header{height:75px;padding:0 5%;display:flex;justify-content:space-between;align-items:center;background:#080605ef;border-bottom:1px solid #ff701e45;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:46px;height:46px;display:grid;place-items:center;background:linear-gradient(145deg,#ffb32e,#e43c00);color:#130700;border-radius:10px;font-family:Orbitron;font-weight:900;font-size:17px;box-shadow:0 0 22px #ff6b0080}
+.brand-name{font-family:Orbitron;font-size:15px;font-weight:900;letter-spacing:1px}.brand-name span{color:var(--orange)}
+.brand-sub{font-size:9px;letter-spacing:2px;color:#a99b91;margin-top:4px}
+main{width:min(510px,92%);margin:35px auto 60px}
+.hero{text-align:center;margin-bottom:26px;animation:appear .8s ease}
+.hero-label{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:700}
+.hero h1{font-family:Orbitron;font-size:clamp(25px,7vw,36px);font-weight:900;margin:12px 0;line-height:1.4;text-shadow:0 0 25px #ff500066}
+.hero h1 span{color:var(--orange)}.hero p{color:var(--muted);font-size:15px}
+.card{background:linear-gradient(145deg,#1d1512ed,#100c0bee);border:1px solid #ff701e45;border-radius:17px;padding:25px;box-shadow:0 15px 60px #0009,0 0 35px #ff510010;position:relative;overflow:hidden;animation:appear .7s ease}
+.card:before{content:"";position:absolute;height:2px;top:0;left:10%;width:80%;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.steps{display:flex;justify-content:space-between;margin-bottom:28px}
+.step{flex:1;text-align:center;color:#766d68;font-size:12px;font-weight:600}
+.step-number{width:31px;height:31px;display:grid;place-items:center;border:1px solid #57463c;border-radius:50%;margin:0 auto 6px;font-family:Orbitron;font-size:11px}
+.step.active{color:var(--gold)}.step.active .step-number{background:linear-gradient(135deg,#ffae25,#f34a00);border-color:var(--orange);color:#160800;box-shadow:0 0 18px #ff660077}
+.step.done{color:var(--green)}.step.done .step-number{border-color:var(--green);color:var(--green)}
+h2{font-family:Orbitron;font-size:18px;margin-bottom:9px}.subtitle{color:var(--muted);font-size:14px;margin-bottom:21px}
+.section-tag{color:var(--orange);font-size:10px;letter-spacing:3px;margin-bottom:7px}
+label{display:block;color:#e6d6ce;font-size:14px;margin:15px 0 7px;font-weight:600}
+input,select{width:100%;height:48px;padding:0 14px;background:#090706;border:1px solid #594033;border-radius:8px;color:white;outline:none;font-size:16px;transition:.25s}
+input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 12px #ff650025}input::placeholder{color:#70645e}
+.main-btn{width:100%;min-height:50px;margin-top:22px;border:1px solid #ffad37;border-radius:8px;color:#190900;background:linear-gradient(100deg,#ff5200,#ffad28);font-family:Orbitron;font-size:13px;font-weight:900;letter-spacing:1px;box-shadow:0 5px 25px #ff510035;transition:.25s}
+.main-btn:hover{transform:translateY(-3px);box-shadow:0 0 30px #ff690077}.main-btn:active{transform:scale(.98)}
+.secondary-btn{width:100%;padding:12px;margin-top:12px;border:1px solid #68402c;border-radius:8px;background:#160e0a;color:#ffb35b}
+.welcome{padding:16px;border:1px solid #ff6d2640;border-radius:10px;background:linear-gradient(100deg,#3c160c66,#1b100c);margin-bottom:22px}
+.welcome strong{color:var(--gold);font-family:Orbitron;font-size:13px}.welcome p{color:#bca69b;font-size:12px;margin-top:5px}
+.player-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:19px}
+.player-option{background:#100b09;border:1px solid #62402d;border-radius:11px;padding:19px 5px;color:white;text-align:center;transition:.25s;cursor:pointer}
+.player-option strong{display:block;font-family:Orbitron;font-size:24px;color:#ff9d32}.player-option small{color:#a99b91;font-size:12px}
+.player-option:hover{transform:translateY(-4px);border-color:var(--orange)}
+.player-option.selected{border:2px solid var(--orange);background:#ff68001c;box-shadow:0 0 20px #ff620044;transform:translateY(-3px)}
+.info-box{background:#0c0807;border:1px solid #39261e;border-radius:10px;padding:15px;margin-top:18px;font-size:14px;line-height:2.2}
+.info-row{display:flex;justify-content:space-between;gap:10px}.info-row span:last-child{color:var(--gold);font-weight:700}
+.verify{text-align:center;padding:12px 0}.verify-icon{height:85px;width:85px;display:grid;place-items:center;margin:0 auto 20px;border-radius:50%;font-size:38px;color:var(--green);background:#103a281f;border:1px solid #46e99a77;box-shadow:0 0 25px #46e99a20}
+.verify-text{color:var(--green);margin:12px 0;font-size:15px}
+.progress-number{font-family:Orbitron;font-size:43px;font-weight:900;color:var(--gold);margin:20px 0 12px;text-shadow:0 0 25px #ff710044}
+.progress-track{height:12px;background:#33221a;border-radius:20px;overflow:hidden;margin:18px 0 12px}
+.progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#e62b00,#ffab25);box-shadow:0 0 18px #ff6c00;transition:width .2s linear}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:#c7b7ad;font-family:Orbitron}
+.status-list{padding:15px;border-radius:10px;background:#0b0807;border:1px solid #493023;margin-top:23px;text-align:left}
+.status-item{padding:9px 0;color:#8f8077;font-size:14px;border-bottom:1px solid #ffffff0b}.status-item:last-child{border:0}
+.status-item.current{color:var(--gold)}.status-item.complete{color:var(--green)}
+footer{padding:25px 10px;text-align:center;color:#8d7970;font-size:12px;line-height:2}
+footer strong{color:var(--orange);font-family:Orbitron;letter-spacing:1px}
+.notice{margin-top:17px;color:#bd987c;font-size:12px;text-align:center;line-height:1.7}
+.warning-card{margin-top:20px;padding:20px 17px;border:1px solid #ff5b35;border-radius:12px;background:linear-gradient(145deg,#351008,#170a07);box-shadow:0 0 25px #ff3b1822;text-align:left}.warning-card h3{margin:0 0 12px;color:#ff7957;font-family:Orbitron;font-size:15px;letter-spacing:1px}.warning-card p{margin:9px 0;color:#f2d8ca;font-size:14px;line-height:1.75}.warning-card .small-note{color:#bd9f90;font-size:11px}
+.guild-lookup{margin-top:18px;padding:16px;border:1px solid #ff8a334d;border-radius:12px;background:linear-gradient(135deg,#241008,#100b09)}.guild-lookup h3{font-family:Orbitron;font-size:12px;color:var(--gold);letter-spacing:1px}.lookup-status{font-size:13px;line-height:1.6;margin-top:10px;color:#cbb9ae}.lookup-status.ok{color:var(--green)}.lookup-status.err{color:#ff8b75}.guild-results{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:13px}.guild-stat{padding:12px;background:#080605;border:1px solid #50301f;border-radius:9px}.guild-stat small{display:block;color:#aa978b;font-size:11px}.guild-stat strong{display:block;color:var(--gold);font-family:Orbitron;font-size:18px;margin-top:5px;overflow-wrap:anywhere}.lookup-btn{width:100%;padding:12px;margin-top:12px;border:1px solid #ff9b37;border-radius:8px;background:#261006;color:#ffb45b;font-family:Orbitron;font-size:11px;font-weight:800;letter-spacing:.5px}.lookup-btn:disabled{opacity:.55;cursor:wait}
+.hidden{display:none!important}
+@media(max-width:400px){.card{padding:18px}header{padding:0 4%}.brand-name{font-size:12px}.player-grid{gap:7px}.player-option{padding:15px 3px}.player-option strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.password-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#67200055,transparent 55%),#080605f5;backdrop-filter:blur(12px)}
+.password-gate-card{width:min(440px,100%);padding:28px 24px;border:1px solid #ff701e70;border-radius:18px;background:linear-gradient(145deg,#21140fee,#100a09f5);box-shadow:0 20px 70px #000c,0 0 35px #ff510022;text-align:center}
+.password-gate-card .gate-kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:700}
+.password-gate-card h2{margin:12px 0 8px;font-family:Orbitron;font-size:20px}
+.password-gate-card p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.password-gate-card input{text-align:center;letter-spacing:1px}
+.gate-error{min-height:20px;margin-top:12px;color:#ff806d;font-size:13px;font-weight:700}
+
+</style>
+</head>
+<body>
+<canvas id="fireCanvas"></canvas>
+
+<div class="password-gate" id="passwordGate">
+  <form class="password-gate-card" onsubmit="return unlockWebsite(event)">
+    <div class="gate-kicker">✦ KING BAKSHI FF ✦</div>
+    <h2>ENTER ACCESS PASSWORD</h2>
+    <p>Enter the website access password to continue.</p>
+    <input id="siteAccessPassword" type="password" placeholder="Enter access password" autocomplete="off" required>
+    <button class="main-btn" type="submit">UNLOCK WEBSITE →</button>
+    <div class="gate-error" id="gateError" role="alert"></div>
+  </form>
+</div>
+
+<div class="site">
+<header>
+  <div class="brand"><div class="brand-icon">KB</div><div><div class="brand-name">KING BAKSHI <span>FF</span></div><div class="brand-sub">GAMING COMMUNITY</div></div></div>
+</header>
+<main>
+  <div class="hero"><div class="hero-label">✦ WELCOME TO THE BATTLE ✦</div><h1>GUILD GLORY <span>BOARD</span></h1><p>Next Generation Gaming Dashboard</p></div>
+  <div class="card">
+    <div class="steps">
+      <div class="step active" id="step1"><div class="step-number">01</div>LOGIN</div>
+      <div class="step" id="step2"><div class="step-number">02</div>DETAILS</div>
+      <div class="step" id="step3"><div class="step-number">03</div>PLAYERS</div>
+      <div class="step" id="step4"><div class="step-number">04</div>RUN</div>
+    </div>
+    <section id="login">
+      <div class="section-tag">01 / ACCOUNT ACCESS</div><h2>WELCOME BACK, GAMER!</h2><p class="subtitle">Enter your demo credentials to continue.</p>
+      <div class="welcome"><strong>KING BAKSHI FF</strong><p>Your gaming dashboard is ready. Start your demo journey.</p></div>
+      <label>Username</label><input id="username" placeholder="Enter demo username" autocomplete="off">
+      <label>Password</label><input id="password" type="password" placeholder="Enter demo password">
+      <button class="main-btn" onclick="login()">LOGIN TO DASHBOARD →</button>
+      <p class="notice">Demo login only. Any non-empty username and password will work. Never enter your actual game password.</p>
+    </section>
+    <section id="details" class="hidden">
+      <div class="section-tag">02 / GUILD INFORMATION</div><h2>PLAYER DETAILS</h2><p class="subtitle">Enter sample information for your demo session.</p>
+      <label>Player UID</label><input id="playerUID" placeholder="Enter Player UID">
+      <label>Guild UID</label><input id="guildUID" placeholder="Enter Guild UID">
+      <label>Select Region</label><select id="region"><option value="">Choose Region</option><option value="India">India 🇮🇳</option><option value="Other">Other Region</option></select>
+      <div class="guild-lookup">
+        <h3>🔥 REAL GUILD INFORMATION</h3>
+        <p class="lookup-status" id="guildLookupStatus">Enter Player UID + Guild UID, then tap to check real public guild details.</p>
+        <button class="lookup-btn" id="guildLookupBtn" type="button" onclick="lookupRealGuild()">CHECK REAL GUILD DATA ↗</button>
+        <div class="guild-results hidden" id="guildResults">
+          <div class="guild-stat"><small>GUILD NAME</small><strong id="realGuildName">—</strong></div>
+          <div class="guild-stat"><small>GUILD LEVEL</small><strong id="realGuildLevel">—</strong></div>
+          <div class="guild-stat"><small>MEMBERS</small><strong id="realGuildMembers">—</strong></div>
+          <div class="guild-stat"><small>CAPACITY</small><strong id="realGuildCapacity">—</strong></div>
+        </div>
+      </div>
+      <button class="main-btn" onclick="detailsNext()">CONFIRM DETAILS →</button><button class="secondary-btn" onclick="showPage('login',1)">← BACK</button>
+      <p class="notice">Real lookup requires the website backend and a valid API key. This is a third-party community data service, not Garena.</p>
+    </section>
+    <section id="players" class="hidden">
+      <div class="section-tag">03 / PLAYER CONFIGURATION</div><h2>SELECT YOUR PLAYERS</h2><p class="subtitle">Choose a player count for the visual simulation.</p>
+      <div class="player-grid">
+        <div class="player-option" onclick="choosePlayers(4,this)"><strong>04</strong><small>PLAYERS</small></div>
+        <div class="player-option" onclick="choosePlayers(8,this)"><strong>08</strong><small>PLAYERS</small></div>
+        <div class="player-option" onclick="choosePlayers(16,this)"><strong>16</strong><small>PLAYERS</small></div>
+        <div class="player-option" onclick="choosePlayers(32,this)"><strong>32</strong><small>PLAYERS</small></div>
+        <div class="player-option" onclick="choosePlayers(40,this)"><strong>40</strong><small>PLAYERS</small></div>
+      </div>
+      <div class="info-box"><div class="info-row"><span>Selected Players</span><span id="playerCount">None</span></div><div class="info-row"><span>Region</span><span id="regionDisplay">India</span></div><div class="info-row"><span>Simulation</span><span>Visual Demo</span></div></div>
+      <button class="main-btn" onclick="verify()">CONFIRM & VERIFY →</button><button class="secondary-btn" onclick="showPage('details',2)">← BACK</button>
+    </section>
+    <section id="verification" class="hidden">
+      <div class="verify"><div class="verify-icon">✓</div><div class="section-tag">04 / DEMO CHECK</div><h2>VERIFICATION READY</h2><p class="subtitle">Your demo information has passed local form checks.</p>
+        <div class="info-box"><div class="info-row"><span>Player UID</span><span>Entered</span></div><div class="info-row"><span>Guild UID</span><span>Entered</span></div><div class="info-row"><span>Region</span><span id="verifyRegion">India</span></div><div class="info-row"><span>Players</span><span id="verifyPlayers">0</span></div></div>
+        <p class="verify-text">✓ LOCAL DEMO CHECK COMPLETE</p><button class="main-btn" onclick="startSimulation()">START SIMULATION 🔥</button><button class="secondary-btn" onclick="showPage('players',3)">← BACK</button>
+      </div>
+    </section>
+    <section id="running" class="hidden">
+      <div class="verify"><div class="section-tag">SIMULATION IN PROGRESS</div><h2>GUILD SESSION</h2><p class="subtitle">Your visual demo is now running.</p><div class="progress-number" id="percent">0%</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-label"><span>DEMO PROGRESS</span><span id="progressCount">0 / 100</span></div></div>
+      <div class="status-list"><div class="status-item" id="status1">○ Initializing demo...</div><div class="status-item" id="status2">○ Loading sample data...</div><div class="status-item" id="status3">○ Simulating player activity...</div><div class="status-item" id="status4">○ Completing demo session...</div></div>
+      <p class="notice">This progress is animated for demonstration only. It does not connect to Free Fire or increase actual Guild Glory.</p>
+    </section>
+    <section id="completed" class="hidden">
+      <div class="verify"><div class="verify-icon">✓</div><div class="section-tag">SESSION FINISHED</div><h2>DEMO COMPLETED!</h2><p class="subtitle">Your King Bakshi FF visual simulation has finished.</p>
+        <div class="info-box"><div class="info-row"><span>Selected Players</span><span id="finalPlayers">0</span></div><div class="info-row"><span>Region</span><span id="finalRegion">India</span></div><div class="info-row"><span>Guild Bot Status</span><span>Incomplete</span></div></div>
+        <div class="warning-card" role="alert" aria-live="polite">
+          <h3>⚠ WARNING NOTICE</h3>
+          <p><strong>This Guild Bot demo has a limited capacity of 40 slots.</strong></p>
+          <p>All 40 slots are currently shown as occupied by users who accessed the service before you. No additional Guild Bot slots are available at the moment.</p>
+          <p>You may be able to use this service again if the owner increases its capacity in the future.</p>
+        </div>
+        <button class="main-btn" onclick="resetApp()">BACK TO START ↻</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><strong>KING BAKSHI FF</strong><br>GUILD GLORY BOT • GAMING DEMO<br><br>Independent fan-made project. Not affiliated with Garena. No real game account connection or Glory modification.</footer>
+</div>
+<script>
+const canvas=document.getElementById("fireCanvas"),ctx=canvas.getContext("2d");
+let particles=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+window.addEventListener("resize",resizeCanvas);resizeCanvas();
+function createParticle(){return{x:Math.random()*canvas.width,y:canvas.height+10,size:Math.random()*3+1,speed:Math.random()*1.5+.5,opacity:Math.random()*.7+.2,drift:(Math.random()-.5)*.8}}
+for(let i=0;i<55;i++){let p=createParticle();p.y=Math.random()*canvas.height;particles.push(p)}
+function animateFire(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach((p,i)=>{p.y-=p.speed;p.x+=p.drift;p.opacity-=.0015;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fillStyle=`rgba(255,${Math.floor(75+Math.random()*100)},15,${Math.max(0,p.opacity)})`;ctx.shadowBlur=12;ctx.shadowColor="#ff4b00";ctx.fill();if(p.y<-10||p.opacity<=0)particles[i]=createParticle()});requestAnimationFrame(animateFire)}
+animateFire();
+let selectedPlayers=0,simulationTimer=null;
+
+function unlockWebsite(event){
+  event.preventDefault();
+  const entered=document.getElementById("siteAccessPassword").value;
+  const error=document.getElementById("gateError");
+  if(entered==="FREE FIRE GUILD GLORY BOT"){
+    document.getElementById("passwordGate").classList.add("hidden");
+    document.getElementById("siteAccessPassword").value="";
+    error.textContent="";
+  }else{
+    error.textContent="❌ WRONG PASSWORD. PLEASE TRY AGAIN.";
+    document.getElementById("siteAccessPassword").select();
+  }
+  return false;
+}
+
+function showPage(page,step){["login","details","players","verification","running","completed"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById(page).classList.remove("hidden");for(let i=1;i<=4;i++){let el=document.getElementById("step"+i);el.classList.remove("active","done");if(i<step)el.classList.add("done");if(i===step)el.classList.add("active")}window.scrollTo({top:0,behavior:"smooth"})}
+function login(){if(!document.getElementById("username").value.trim()||!document.getElementById("password").value){alert("Please enter your demo username and password.");return}showPage("details",2)}
+async function lookupRealGuild(){
+  const playerUid=document.getElementById("playerUID").value.trim();
+  const guildUid=document.getElementById("guildUID").value.trim();
+  const region=document.getElementById("region").value;
+  const status=document.getElementById("guildLookupStatus");
+  const button=document.getElementById("guildLookupBtn");
+  const results=document.getElementById("guildResults");
+  results.classList.add("hidden");
+  if(!/^\d{5,15}$/.test(playerUid)||!/^\d{5,15}$/.test(guildUid)){
+    status.className="lookup-status err";status.textContent="Please enter valid numeric Player UID and Guild UID (5–15 digits each).";return;
+  }
+  if(region!=="India"){
+    status.className="lookup-status err";status.textContent="Real Guild Lookup is currently configured for India region only.";return;
+  }
+  button.disabled=true;button.textContent="FETCHING REAL GUILD DATA...";
+  status.className="lookup-status";status.textContent="Connecting to the public guild data service…";
+  try{
+    const response=await fetch(`/api/guild?playerUid=${encodeURIComponent(playerUid)}&guildUid=${encodeURIComponent(guildUid)}&region=ind`,{headers:{"Accept":"application/json"}});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.message||data.error||`Lookup failed (${response.status})`);
+    document.getElementById("realGuildName").textContent=data.guildName??"Not provided";
+    document.getElementById("realGuildLevel").textContent=data.guildLevel??"Not provided";
+    document.getElementById("realGuildMembers").textContent=data.memberCount??"Not provided";
+    document.getElementById("realGuildCapacity").textContent=data.capacity??"Not provided";
+    results.classList.remove("hidden");status.className="lookup-status ok";
+    status.textContent="✓ Guild UID verified against the entered Player UID. Data source: third-party community API.";
+  }catch(error){status.className="lookup-status err";status.textContent="Could not fetch real guild data: "+error.message+". Check the UIDs, backend setup, API key, or try again later.";}
+  finally{button.disabled=false;button.textContent="CHECK REAL GUILD DATA ↗";}
+}
+function detailsNext(){let player=document.getElementById("playerUID").value.trim(),guild=document.getElementById("guildUID").value.trim(),region=document.getElementById("region").value;if(!player||!guild||!region){alert("Please complete all demo fields.");return}document.getElementById("regionDisplay").textContent=region;showPage("players",3)}
+function choosePlayers(count,element){selectedPlayers=count;document.querySelectorAll(".player-option").forEach(card=>card.classList.remove("selected"));element.classList.add("selected");document.getElementById("playerCount").textContent=count}
+function verify(){if(!selectedPlayers){alert("Please select your player count first.");return}document.getElementById("verifyRegion").textContent=document.getElementById("region").value;document.getElementById("verifyPlayers").textContent=selectedPlayers;showPage("verification",4)}
+function startSimulation(){if(simulationTimer)clearInterval(simulationTimer);showPage("running",4);let progress=0;const messages=["Demo initialized successfully","Sample data loaded","Player activity simulated","Demo session completed"],thresholds=[1,25,50,75],initial=["Initializing demo...","Loading sample data...","Simulating player activity...","Completing demo session..."];thresholds.forEach((t,i)=>{let el=document.getElementById("status"+(i+1));el.className="status-item";el.textContent="○ "+initial[i]});simulationTimer=setInterval(()=>{progress++;document.getElementById("percent").textContent=progress+"%";document.getElementById("progressFill").style.width=progress+"%";document.getElementById("progressCount").textContent=progress+" / 100";thresholds.forEach((t,i)=>{if(progress>=t){let el=document.getElementById("status"+(i+1));el.className="status-item complete";el.textContent="✓ "+messages[i]}});if(progress>=100){clearInterval(simulationTimer);simulationTimer=null;document.getElementById("finalPlayers").textContent=selectedPlayers;document.getElementById("finalRegion").textContent=document.getElementById("region").value;setTimeout(()=>showPage("completed",4),700)}},70)}
+function resetApp(){if(simulationTimer){clearInterval(simulationTimer);simulationTimer=null}selectedPlayers=0;["username","password","playerUID","guildUID","region"].forEach(id=>document.getElementById(id).value="");document.getElementById("playerCount").textContent="None";document.getElementById("guildResults").classList.add("hidden");document.getElementById("guildLookupStatus").className="lookup-status";document.getElementById("guildLookupStatus").textContent="Enter Player UID + Guild UID, then tap to check real public guild details.";document.querySelectorAll(".player-option").forEach(card=>card.classList.remove("selected"));document.getElementById("percent").textContent="0%";document.getElementById("progressFill").style.width="0%";document.getElementById("progressCount").textContent="0 / 100";showPage("login",1)}
+</script>
+</body>
+</html>
